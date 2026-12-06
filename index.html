@@ -19,7 +19,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -138,40 +137,46 @@ button:focus-visible {
   transform: translateY(0);
 }
 
-/* FOTOGRAFÍAS */
+/* GALERÍA POLAROID */
 
 .galeria {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin: 30px 0;
-  width: 100%;
+  align-items: start;
+  gap: 30px 24px;
+  margin: 35px auto;
+  width: min(100%, 720px);
 }
 
 .polaroid {
   background: white;
   padding: 12px 12px 25px;
-  width: min(85vw, 275px);
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
   box-shadow: 0 12px 30px #43523c35;
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
   transition: transform .4s;
 }
 
-.polaroid:nth-child(2) {
-  transform: rotate(4deg);
+.polaroid:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.polaroid:nth-child(3n) {
+  transform: rotate(2deg);
 }
 
 .polaroid:hover {
   transform: rotate(0) scale(1.03);
+  z-index: 2;
 }
 
 .polaroid img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4/5;
+  height: 245px;
   object-fit: cover;
   background: #edf2e8;
 }
@@ -181,6 +186,7 @@ button:focus-visible {
   font: 30px 'Great Vibes', cursive;
   color: var(--verde);
   margin-top: 15px;
+  min-height: 34px;
 }
 
 .error-foto {
@@ -191,7 +197,22 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* VIDEO */
+@media (max-width: 420px) {
+  .galeria {
+    gap: 22px 14px;
+  }
+  .polaroid {
+    padding: 8px 8px 18px;
+  }
+  .polaroid img {
+    height: 190px;
+  }
+  .polaroid span {
+    font-size: 25px;
+  }
+}
+
+/* VIDEOS */
 
 .marco-video {
   width: min(100%, 440px);
@@ -201,9 +222,11 @@ button:focus-visible {
   box-shadow: 0 15px 35px #43523c28;
 }
 
-video {
+.marco-video video {
   width: 100%;
+  max-height: 650px;
   display: block;
+  background: #222;
 }
 
 /* SOBRE */
@@ -258,9 +281,7 @@ video {
   animation: mostrarCarta 1.2s ease both;
 }
 
-.carta.abierta {
-  display: block;
-}
+.carta.abierta { display: block; }
 
 .carta p {
   text-align: left;
@@ -507,7 +528,7 @@ onclick="cambiarMusica()">
   </div>
 </section>
 
-<!-- FOTOGRAFÍAS -->
+<!-- CAPÍTULO V: FOTOGRAFÍAS -->
 
 <section id="recuerdos">
   <div class="aparecer">
@@ -522,25 +543,33 @@ onclick="cambiarMusica()">
     <div class="galeria">
 
       <div class="polaroid">
-        <img
-          id="foto1"
-          src="./fotos/foto1.jpg"
-          alt="Nuestro primer recuerdo"
-          loading="lazy"
-        >
-        <div class="error-foto" id="errorFoto1"></div>
+        <img src="./fotos/foto1.jpg" alt="Nuestro primer recuerdo" loading="lazy">
         <span>Nuestro momento</span>
       </div>
 
       <div class="polaroid">
-        <img
-          id="foto2"
-          src="./fotos/foto2.jpg"
-          alt="Otro momento especial"
-          loading="lazy"
-        >
-        <div class="error-foto" id="errorFoto2"></div>
+        <img src="./fotos/foto2.jpg" alt="El inicio de nuestra historia" loading="lazy">
         <span>El inicio de toda una vida</span>
+      </div>
+
+      <div class="polaroid">
+        <img src="./fotos/foto3.jpg" alt="Un recuerdo especial" loading="lazy">
+        <span>Un recuerdo especial</span>
+      </div>
+
+      <div class="polaroid">
+        <img src="./fotos/foto4.jpg" alt="Momentos contigo" loading="lazy">
+        <span>Momentos contigo</span>
+      </div>
+
+      <div class="polaroid">
+        <img src="./fotos/foto5.jpg" alt="Mi felicidad" loading="lazy">
+        <span>Mi felicidad</span>
+      </div>
+
+      <div class="polaroid">
+        <img src="./fotos/foto6.jpg" alt="Contigo siempre" loading="lazy">
+        <span>Contigo, siempre</span>
       </div>
 
     </div>
@@ -552,7 +581,45 @@ onclick="cambiarMusica()">
   </div>
 </section>
 
-<!-- VIDEO -->
+<!-- VIDEOS NUEVOS -->
+
+<section id="videos">
+  <div class="aparecer">
+    <div class="subtitulo">Nuestros momentos en movimiento</div>
+    <h2>Recuerdos que viven</h2>
+
+    <p>
+      Hay instantes que queremos volver a mirar
+      una y otra vez.
+    </p>
+
+    <div class="marco-video">
+      <video controls playsinline preload="metadata">
+        <source src="./video1.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+
+    <p class="frase">
+      Cada segundo contigo se convierte
+      en un recuerdo que guardo en mi corazón.
+    </p>
+
+    <div class="marco-video">
+      <video controls playsinline preload="metadata">
+        <source src="./video2.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+
+    <p class="frase">
+      Ojalá la vida nos regale
+      muchísimos momentos más.
+    </p>
+  </div>
+</section>
+
+<!-- VIDEO PRINCIPAL -->
 
 <section>
   <div class="aparecer">
@@ -565,9 +632,9 @@ onclick="cambiarMusica()">
     </p>
 
     <div class="marco-video">
-      <video id="video" controls playsinline preload="metadata">
+      <video controls playsinline preload="metadata">
         <source src="./video.mp4" type="video/mp4">
-        Tu navegador no puede reproducir el video.
+        Tu navegador no puede reproducir este video.
       </video>
     </div>
 
@@ -692,8 +759,8 @@ onclick="cambiarMusica()">
 /* MÚSICA */
 
 const musica = document.getElementById("musica");
-const video = document.getElementById("video");
 const botonMusica = document.getElementById("botonMusica");
+const videos = document.querySelectorAll("video");
 
 let reanudarDespues = false;
 
@@ -715,7 +782,7 @@ async function reproducirMusica() {
 function cambiarMusica() {
   if (musica.paused) {
     reanudarDespues = false;
-    if (!video.paused) video.pause();
+    videos.forEach(v => v.pause());
     reproducirMusica();
   } else {
     musica.pause();
@@ -726,26 +793,41 @@ function cambiarMusica() {
 
 function comenzar() {
   if (musica.paused) reproducirMusica();
+
   document.getElementById("destino").scrollIntoView({
     behavior: "smooth"
   });
 }
 
-video.addEventListener("play", () => {
-  reanudarDespues = !musica.paused;
-  musica.pause();
-  actualizarBoton();
-});
+/* PAUSAR MÚSICA AL REPRODUCIR CUALQUIER VIDEO */
 
-function continuarMusica() {
-  if (reanudarDespues) {
-    reanudarDespues = false;
-    reproducirMusica();
+videos.forEach(video => {
+
+  video.addEventListener("play", () => {
+    reanudarDespues = !musica.paused;
+    musica.pause();
+
+    videos.forEach(otro => {
+      if (otro !== video) otro.pause();
+    });
+
+    actualizarBoton();
+  });
+
+  function continuarMusica() {
+    const hayVideoReproduciendo = Array.from(videos)
+      .some(v => !v.paused && !v.ended);
+
+    if (!hayVideoReproduciendo && reanudarDespues) {
+      reanudarDespues = false;
+      reproducirMusica();
+    }
   }
-}
 
-video.addEventListener("ended", continuarMusica);
-video.addEventListener("pause", continuarMusica);
+  video.addEventListener("ended", continuarMusica);
+  video.addEventListener("pause", continuarMusica);
+
+});
 
 /* ANIMACIONES AL DESPLAZARSE */
 
@@ -764,6 +846,7 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".aparecer").forEach(el => {
     observador.observe(el);
   });
+
 } else {
   document.querySelectorAll(".aparecer").forEach(el => {
     el.classList.add("visible");
@@ -777,6 +860,7 @@ function abrirCarta() {
   const carta = document.getElementById("carta");
 
   if (sobre.disabled) return;
+
   sobre.disabled = true;
   sobre.classList.add("abriendo");
 
@@ -791,6 +875,7 @@ function abrirCarta() {
       });
       celebrar();
     }, 250);
+
   }, 800);
 }
 
@@ -802,6 +887,7 @@ const movimientoReducido = window.matchMedia(
 
 function crearCorazon() {
   const corazon = document.createElement("div");
+
   corazon.className = "corazon-flotante";
   corazon.textContent = "♥";
   corazon.style.left = Math.random() * 100 + "vw";
@@ -824,36 +910,6 @@ function celebrar() {
     setTimeout(crearCorazon, i * 170);
   }
 }
-
-/* COMPROBACIÓN DE FOTOGRAFÍAS */
-
-function comprobarFoto(numero) {
-  const imagen = document.getElementById("foto" + numero);
-  const aviso = document.getElementById("errorFoto" + numero);
-
-  imagen.addEventListener("error", () => {
-    aviso.style.display = "block";
-    aviso.textContent =
-      "No se pudo cargar: " +
-      imagen.getAttribute("src");
-  });
-
-  imagen.addEventListener("load", () => {
-    aviso.style.display = "none";
-  });
-
-  if (imagen.complete) {
-    if (imagen.naturalWidth === 0) {
-      aviso.style.display = "block";
-      aviso.textContent =
-        "No se pudo cargar: " +
-        imagen.getAttribute("src");
-    }
-  }
-}
-
-comprobarFoto(1);
-comprobarFoto(2);
 
 </script>
 
